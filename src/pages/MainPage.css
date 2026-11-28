@@ -4,8 +4,65 @@
   gap: 24px;
 }
 
+.main-page__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.main-page__add,
+.main-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.main-page__add {
+  font-weight: 700;
+}
+
+.main-page__add::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  font-size: 11px;
+  line-height: 1;
+  color: #fff;
+  background: #000;
+  border-radius: 50%;
+}
+
+.main-page__back {
+  margin-top: 24px;
+  color: var(--gray);
+}
+
+.main-page__back::before {
+  content: "←";
+}
+
+.main-page__back + .main-page__head .page-title {
+  margin-top: 8px;
+}
+
 @media (max-width: 900px) {
   .main-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  /* на телефоне карточки без фона, как в макете */
+  .main-grid .card {
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
   }
 }

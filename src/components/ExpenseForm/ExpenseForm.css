@@ -13,6 +13,10 @@
   margin-bottom: 0;
 }
 
+.expense-form__mark {
+  color: #f25f5c;
+}
+
 .expense-form__input {
   width: 100%;
   padding: 12px 16px;
@@ -32,6 +36,14 @@
 .expense-form__input:not(:placeholder-shown) {
   background: var(--purple-light);
   border-color: var(--purple);
+}
+
+/* поле с ошибкой */
+.expense-form__input--error,
+.expense-form__input--error:focus,
+.expense-form__input--error:not(:placeholder-shown) {
+  background: #ffebeb;
+  border-color: #f25f5c;
 }
 
 .expense-form__categories {
@@ -63,6 +75,14 @@
   color: var(--purple);
 }
 
+.expense-form__message {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  color: #f25f5c;
+}
+
 .expense-form__submit {
   margin-top: 24px;
   height: 40px;
@@ -74,27 +94,21 @@
   transition: background 0.2s;
 }
 
-.expense-form__submit:hover {
+.expense-form__submit:hover:not(:disabled) {
   background: var(--purple-dark);
 }
 
-.expense-form__asterisk {
-  margin-left: 4px;
-  color: #f25050;
-}
-
-.expense-form__input--error {
-  background: #ffebeb;
-  border-color: #f25050;
-}
-
-.expense-form__error {
-  margin: 0;
-  font-size: 12px;
-  color: #f25050;
-}
-
 .expense-form__submit:disabled {
-  background: #999999;
+  background: var(--gray);
   cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .expense-form .card-title {
+    display: none;
+  }
+
+  .expense-form .card-title + .expense-form__label {
+    margin-top: 0;
+  }
 }

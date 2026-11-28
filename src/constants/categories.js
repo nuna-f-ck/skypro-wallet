@@ -6,3 +6,7 @@ export const CATEGORIES = [
   { key: "education", label: "Образование", color: "#BCEC30" },
   { key: "others", label: "Другое", color: "#FFB9B8" },
 ];
+
+export const CATEGORY_LABELS = Object.fromEntries(
+  CATEGORIES.map(({ key, label }) => [key, label]),
+);

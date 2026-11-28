@@ -9,9 +9,8 @@ export class ApiError extends Error {
 }
 
 export async function request(path, { method = "GET", token, body } = {}) {
-  const headers = {};
-  if (token) headers.Authorization = `Bearer ${token}`;
-  if (body) headers["Content-Type"] = "application/json";
+  // API не принимает Content-Type: application/json, поэтому заголовок не ставим
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
   let response;
   try {
