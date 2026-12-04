@@ -1,55 +1,37 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { registerUser } from "../api/auth";
 import AuthInput from "../components/AuthInput/AuthInput";
 import { useAuth } from "../hooks/useAuth";
+import { useForm } from "../hooks/useForm";
 import { validateRegisterForm } from "../utils/validation";
 
-const ERROR_MESSAGE =
-  "Упс! Введенные вами данные некорректны. Введите данные корректно и повторите попытку.";
+const INITIAL_VALUES = { name: "", login: "", password: "" };
 
 function RegisterPage() {
-  const navigate = useNavigate();
   const { signIn } = useAuth();
 
-  const [values, setValues] = useState({ name: "", login: "", password: "" });
-  const [errors, setErrors] = useState({});
-  const [serverError, setServerError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-
-  const hasFieldErrors = Object.values(errors).some(Boolean);
-  const hasError = hasFieldErrors || Boolean(serverError);
-  const message = hasFieldErrors ? ERROR_MESSAGE : serverError;
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setValues((prev) => ({ ...prev, [name]: value }));
-    setErrors((prev) => ({ ...prev, [name]: "" }));
-    setServerError("");
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    const validationErrors = validateRegisterForm(values);
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
-
-    setIsLoading(true);
-    try {
-      const user = await registerUser({
-        name: values.name.trim(),
-        login: values.login.trim(),
-        password: values.password,
-      });
-      signIn(user);
-      navigate("/", { replace: true });
-    } catch (error) {
-      setServerError(error.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const {
+    values,
+    errors,
+    serverError,
+    isSubmitting,
+    hasError,
+    message,
+    handleChange,
+    handleSubmit,
+  } = useForm({
+    initialValues: INITIAL_VALUES,
+    validate: validateRegisterForm,
+    onSubmit: async ({ name, login, password }) => {
+      signIn(
+        await registerUser({
+          name: name.trim(),
+          login: login.trim(),
+          password,
+        }),
+      );
+    },
+  });
 
   return (
     <div className="auth-card">
@@ -83,9 +65,9 @@ function RegisterPage() {
         <button
           className="auth-button"
           type="submit"
-          disabled={isLoading || hasError}
+          disabled={isSubmitting || hasError}
         >
-          {isLoading ? "Регистрируем..." : "Зарегистрироваться"}
+          {isSubmitting ? "Регистрируем..." : "Зарегистрироваться"}
         </button>
       </form>
       <div className="auth-card__footer">

@@ -73,3 +73,19 @@ a {
   background: #d9d9d9;
   border-radius: 3px;
 }
+
+/* телефон: белый фон страницы, как в макете */
+@media (max-width: 700px) {
+  body {
+    background: #fff;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .page-title {
+    font-size: 24px;
+    margin: 24px 0 16px;
+  }
+}

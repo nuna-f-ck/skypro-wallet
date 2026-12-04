@@ -15,6 +15,7 @@ function App() {
       <Route element={<PrivateRoute />}>
         <Route element={<Layout />}>
           <Route path="/" element={<MainPage />} />
+          <Route path="/new-expense" element={<MainPage isFormScreen />} />
           <Route path="/analytics" element={<AnalyticsPage />} />
         </Route>
       </Route>

@@ -1,5 +1,6 @@
 .auth {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -96,14 +97,26 @@
   color: #7334ea;
 }
 
-@media (max-width: 480px) {
+/* на телефоне: белая страница, серая шапка, форма без карточки */
+@media (max-width: 700px) {
+  .auth {
+    background: #fff;
+  }
+
+  .auth__header {
+    padding: 16px 0;
+    background: var(--bg);
+  }
+
   .auth-card {
-    padding: 28px 20px;
-    border-radius: 24px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .auth-card__title {
-    font-size: 26px;
     margin-bottom: 24px;
+    font-size: 28px;
   }
 }

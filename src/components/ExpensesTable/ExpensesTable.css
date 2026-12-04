@@ -27,6 +27,16 @@
   padding-right: 8px;
 }
 
+.expenses-table__status {
+  padding: 24px 0;
+  color: var(--gray);
+  text-align: center;
+}
+
+.expenses-table__status--error {
+  color: #f25f5c;
+}
+
 .expenses-table__delete {
   color: var(--gray);
   display: flex;
@@ -44,5 +54,40 @@
   }
   .expenses-table__body {
     max-height: 400px;
+  }
+}
+
+@media (max-width: 700px) {
+  .expenses-table .card-title {
+    display: none;
+  }
+
+  .expenses-table__row {
+    grid-template-columns:
+      minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1fr)
+      minmax(0, 0.9fr) 20px;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .expenses-table__row > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* дата и сумма выровнены по правому краю, как в макете */
+  .expenses-table__row > :nth-child(3),
+  .expenses-table__row > :nth-child(4) {
+    text-align: right;
+  }
+
+  .expenses-table__row--head {
+    margin-top: 16px;
+  }
+
+  .expenses-table__body {
+    max-height: none;
+    padding-right: 0;
   }
 }
