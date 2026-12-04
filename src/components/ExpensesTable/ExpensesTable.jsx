@@ -17,7 +17,14 @@ function TrashIcon() {
   );
 }
 
-function ExpensesTable({ transactions, isLoading, error }) {
+function ExpensesTable({
+  transactions,
+  isLoading,
+  error,
+  deletingId,
+  deleteError,
+  onDelete,
+}) {
   let content;
   if (error) {
     content = (
@@ -40,6 +47,8 @@ function ExpensesTable({ transactions, isLoading, error }) {
           className="expenses-table__delete"
           type="button"
           aria-label="Удалить"
+          disabled={deletingId === item._id}
+          onClick={() => onDelete(item._id)}
         >
           <TrashIcon />
         </button>
@@ -50,6 +59,12 @@ function ExpensesTable({ transactions, isLoading, error }) {
   return (
     <section className="card expenses-table">
       <h2 className="card-title">Таблица расходов</h2>
+
+      {deleteError && (
+        <p className="expenses-table__status expenses-table__status--error">
+          {deleteError}
+        </p>
+      )}
 
       <div className="expenses-table__row expenses-table__row--head">
         <span>Описание</span>

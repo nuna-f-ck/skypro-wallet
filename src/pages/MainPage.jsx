@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { addTransaction, getTransactions } from "../api/transactions";
+import {
+  addTransaction,
+  deleteTransaction,
+  getTransactions,
+} from "../api/transactions";
 import ExpenseForm from "../components/ExpenseForm/ExpenseForm";
 import ExpensesTable from "../components/ExpensesTable/ExpensesTable";
 import { useAuth } from "../hooks/useAuth";
@@ -17,6 +21,8 @@ function MainPage({ isFormScreen = false }) {
   const [transactions, setTransactions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [deletingId, setDeletingId] = useState(null);
+  const [deleteError, setDeleteError] = useState("");
 
   useEffect(() => {
     let isIgnored = false;
@@ -47,14 +53,35 @@ function MainPage({ isFormScreen = false }) {
     [transactions],
   );
 
-  const handleAdd = async (expense) => {
+  // Выполняет запрос и выходит из аккаунта, если токен устарел
+  const requestWithAuthCheck = async (makeRequest) => {
     try {
-      setTransactions(await addTransaction(token, expense));
+      return await makeRequest();
     } catch (err) {
       if (err.status === 401) signOut();
       throw err;
     }
+  };
+
+  const handleAdd = async (expense) => {
+    const updatedList = await requestWithAuthCheck(() =>
+      addTransaction(token, expense),
+    );
+    setTransactions(updatedList);
     if (isMobile) navigate("/");
+  };
+
+  const handleDelete = async (id) => {
+    setDeletingId(id);
+    setDeleteError("");
+    try {
+      await requestWithAuthCheck(() => deleteTransaction(token, id));
+      setTransactions((prev) => prev.filter((item) => item._id !== id));
+    } catch (err) {
+      setDeleteError(err.message);
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   if (isFormScreen && !isMobile) return <Navigate to="/" replace />;
@@ -85,6 +112,9 @@ function MainPage({ isFormScreen = false }) {
             transactions={sortedTransactions}
             isLoading={isLoading}
             error={error}
+            deletingId={deletingId}
+            deleteError={deleteError}
+            onDelete={handleDelete}
           />
         )}
         {!isListOnly && <ExpenseForm onAdd={handleAdd} />}
